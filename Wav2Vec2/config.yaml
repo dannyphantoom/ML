@@ -1,0 +1,56 @@
+# Wav2Vec2 Training Configuration
+# This file contains all hyperparameters for training the Wav2Vec2 model
+
+# Model architecture configuration
+model:
+  feature_dim: 512          # Output dimension of feature encoder
+  context_dim: 768          # Hidden dimension of transformer layers
+  num_layers: 12            # Number of transformer layers
+  num_heads: 12             # Number of attention heads
+  codebook_size: 320        # Number of entries in quantization codebook
+  codebook_dim: 256         # Dimension of codebook entries
+
+# Training configuration
+training:
+  learning_rate: 0.0001     # Initial learning rate
+  batch_size: 8             # Training batch size
+  max_epochs: 100           # Maximum number of training epochs
+  mask_ratio: 0.065         # Ratio of positions to mask (6.5%)
+  temperature: 0.1          # Temperature for contrastive loss
+  codebook_weight: 1.0      # Weight for codebook loss
+  weight_decay: 0.01        # L2 weight decay
+  save_every: 5             # Save checkpoint every N epochs
+  checkpoint_dir: "checkpoints"  # Directory to save checkpoints
+  use_wandb: true           # Use Weights & Biases for logging
+  wandb_project: "wav2vec2-training"  # W&B project name
+  run_name: "experiment_1"   # Name for this training run
+  augment: true             # Use data augmentation
+  num_workers: 4            # Number of data loading workers
+
+# Audio processing configuration
+audio:
+  sample_rate: 16000        # Target sample rate (Hz)
+  max_length: 160000        # Maximum audio length in samples (10 seconds at 16kHz)
+  normalize: true           # Normalize audio waveforms
+
+# Data augmentation configuration
+augmentation:
+  time_stretch: true        # Apply time stretching
+  add_noise: true           # Add random noise
+  spec_augment: true        # Apply SpecAugment (time/frequency masking)
+  time_stretch_range: [0.8, 1.2]  # Range for time stretching
+  noise_factor: 0.005       # Factor for noise addition
+  max_mask_length: 10       # Maximum length for SpecAugment masks
+
+# Device configuration
+device: "auto"              # Device to use: "auto", "cpu", or "cuda"
+
+# Logging configuration
+logging:
+  log_level: "INFO"         # Logging level
+  log_file: "training.log"  # Log file path
+
+# Paths configuration
+paths:
+  data_dir: "data/audio"    # Directory containing training audio files
+  output_dir: "outputs"     # Directory for outputs and visualizations
